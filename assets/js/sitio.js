@@ -31,7 +31,7 @@
       actualizado: "Last updated:", fotoDe: "Photo of", descargarCV: "Download CV", todas: "All",
       sinResultados: "No results for that search.", de: "of", trabajo: "work", trabajos: "works",
       perfiles: "Full, up-to-date list on", revision: "Review", adscripcion: "Affiliation", ubicacion: "Location",
-      idioma: "Language", asunto: "[Website]", servicioExterno: "an external service",
+      idioma: "Language", visitas: "Visits", asunto: "[Website]", servicioExterno: "an external service",
       privServicio: "Messages are delivered through {p}. Your information is used only to reply to you.",
       privPhp: "Your information is used only to reply to your message and is never shared with third parties.",
       privCorreo: "Sending will open your email app with the message ready. This page does not store any data.",
@@ -49,7 +49,7 @@
       actualizado: "Última actualización:", fotoDe: "Fotografía de", descargarCV: "Descargar CV", todas: "Todas",
       sinResultados: "No hay resultados para esa búsqueda.", de: "de", trabajo: "trabajo", trabajos: "trabajos",
       perfiles: "Lista completa y actualizada en", revision: "Revisión", adscripcion: "Adscripción", ubicacion: "Ubicación",
-      idioma: "Idioma", asunto: "[Página web]", servicioExterno: "un servicio externo",
+      idioma: "Idioma", visitas: "Visitas", asunto: "[Página web]", servicioExterno: "un servicio externo",
       privServicio: "Los mensajes se entregan mediante {p}. Sus datos solo se usan para responderle.",
       privPhp: "Sus datos solo se usan para responder a su mensaje y no se comparten con terceros.",
       privCorreo: "Al enviar se abrirá su programa de correo con el mensaje listo. Esta página no guarda ningún dato.",
@@ -280,9 +280,30 @@
           <div><h4>${t("secciones")}</h4><ul>${MENU.map(m => `<li><a href="${raiz}${m.url}">${m.texto}</a></li>`).join("")}</ul></div>
           <div><h4>${t("contacto")}</h4><p><a href="mailto:${P.correo}">${P.correo}</a></p><p>${P.ciudad}</p></div>
         </div>
-        <div class="pie-final"><span>© ${new Date().getFullYear()} ${P.nombre}</span><span>${t("actualizado")} ${P.actualizado}</span></div>
+        <div class="pie-final"><span>© ${new Date().getFullYear()} ${P.nombre}</span><span class="visitas" hidden></span><span>${t("actualizado")} ${P.actualizado}</span></div>
       </div>`;
     lugar.replaceWith(pie);
+    contarVisitas($(".visitas", pie));
+  }
+
+  /* Contador de visitas (servicio gratuito Abacus, sin cuenta). Cuenta una visita por
+     sesión del navegador: las páginas siguientes de la misma visita solo leen el total.
+     Si el servicio no responde, el contador no se muestra. */
+  function contarVisitas(lugar) {
+    if (!lugar) return;
+    const base = "https://abacus.jasoncameron.dev";
+    const clave = "fernandodhg-org/visitas";
+    let contada = false;
+    try { contada = sessionStorage.getItem("visita-contada") === "1"; } catch (e) { /* modo privado */ }
+    fetch(`${base}/${contada ? "get" : "hit"}/${clave}`)
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(d => {
+        if (typeof d.value !== "number") return;
+        try { sessionStorage.setItem("visita-contada", "1"); } catch (e) { /* modo privado */ }
+        lugar.textContent = `${t("visitas")}: ${d.value.toLocaleString(idioma === "es" ? "es-MX" : "en-US")}`;
+        lugar.hidden = false;
+      })
+      .catch(() => { /* sin contador si el servicio falla */ });
   }
 
   /* ---------------- Páginas ---------------- */

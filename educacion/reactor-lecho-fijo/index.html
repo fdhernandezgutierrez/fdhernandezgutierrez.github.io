@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reactor lecho fijo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineering lab for the person who will commission the reactor; precise, calm
+   IDEA the reactor's own control cabinet: an HMI with three push buttons beside a chart recorder and a commissioning checklist
+   PICTURE the live trend recorder (T1/T2/T3/SP and heater power), the reactor cross-section glowing by temperature, and the feasibility curve
+   COLOUR white or graphite ground, cabinet-grey panels, heat traces red/amber/teal, IEC green/blue/red buttons
+   TYPE Barlow Semi Condensed (instrument lettering) + Barlow
+   LAYOUT laptop: HMI column left, recorder right, analysis band, tuning panels below; phone: title, recorder, HMI, analysis, panels */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#15181c,#e8eae6);--mute:light-dark(#555c64,#9ea5ac);--panel:light-dark(#f0f1ee,#1a1d20);--line:light-dark(#d2d5cf,#31363b);--grid:light-dark(#e7e9e4,#24282c);--t1:light-dark(#cf2e2a,#ff6a5c);--t2:light-dark(#b86e00,#ffb648);--t3:light-dark(#08788a,#3fc7d8);--sp:light-dark(#15181c,#f2f3ef);--mv:light-dark(#2d5bb0,#7ea4ff);--th:light-dark(#8e5a92,#c99bd0);--ref:light-dark(#a7acb1,#5f666d);--warn:light-dark(#b3261e,#ff7b72);--amb:light-dark(#9a5b00,#ffc062);--ok:light-dark(#1d7f37,#5fd27f);--shell:light-dark(#e1e3de,#262a2e);--bore:light-dark(#ffffff,#0e1012);--go:#1d7f37;--blue:#1f5cb8;--stop:#c32424;--screen:#0d151d;--scrink:#e9f2ec;--scrmute:#93a8b6}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(26px,3.3vw,40px);font-weight:700}
+h2{font-size:clamp(24px,3vw,32px);font-weight:700;margin-bottom:12px}
+h3{font-size:20px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 10px;max-width:72ch}
+a{color:var(--mv)}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+.top{border-bottom:1px solid var(--line);padding-bottom:18px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between}
+.lead{color:var(--mute);margin-top:8px;max-width:64ch}
+.sim{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.clock{font:600 22px "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums;min-width:7.5ch;text-align:right}
+button,select,input{font:inherit;color:inherit}
+.b{min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--panel);border-radius:8px;cursor:pointer;font-weight:600}
+.b:hover{border-color:var(--mute)}
+.b:focus-visible,.pb:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mv);outline-offset:2px}
+.b[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg .b{border:0;border-radius:0;min-width:48px;padding:0 10px}
+.main{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.main{grid-template-columns:minmax(300px,350px) minmax(0,1fr)}}
+.left{display:grid;gap:16px;align-content:start}
+@media(min-width:600px) and (max-width:979px){.left{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.hmi{background:#c9ccc6;border-radius:14px;padding:14px;border:1px solid #a9aca6}
+:root[data-theme=dark] .hmi{background:#2c3034;border-color:#3d4247}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hmi{background:#2c3034;border-color:#3d4247}}
+.scr{background:var(--screen);color:var(--scrink);border-radius:8px;padding:12px 14px;border:3px solid #050a0e;font-family:"Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.st{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:18px;padding:4px 10px;border-radius:5px;background:#24323d}
+.st[data-s="1"],.st[data-s="3"]{background:#8a4b0f}
+.st[data-s="2"],.st[data-s="4"]{background:#1c6a35}
+.st[data-s="9"]{background:#a3201c}
+.rd{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin-top:10px;align-items:baseline}
+.rd dt{color:var(--scrmute);font-size:15px}
+.rd dd{margin:0;text-align:right;font-size:28px;font-weight:600;white-space:nowrap}
+.rd dd small{font-size:15px;color:var(--scrmute);font-weight:500}
+.sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;margin-top:10px;border-top:1px solid #2a3a46;padding-top:8px}
+.sub div{font-size:13px;color:var(--scrmute)}
+.sub b{display:block;font-size:19px;color:var(--scrink);font-weight:600;white-space:nowrap}
+.alm{margin-top:8px;min-height:22px;font-size:15px;line-height:1.3;color:#ffb4ab}
+.alm.w{color:#ffd27a}
+.pbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.pb{border:0;border-radius:50%;aspect-ratio:1;width:100%;max-width:84px;justify-self:center;color:#fff;font:700 13px/1.1 "Barlow Semi Condensed",sans-serif;cursor:pointer;box-shadow:inset 0 -6px 0 rgba(0,0,0,.28),0 3px 0 #6d706b;transition:transform .06s}
+.pb:active{transform:translateY(2px);box-shadow:inset 0 -3px 0 rgba(0,0,0,.28),0 1px 0 #6d706b}
+.pb.g{background:var(--go)}.pb.u{background:var(--blue)}.pb.r{background:var(--stop)}
+.pbl{text-align:center;font-size:13px;color:#33383c;margin-top:4px;line-height:1.2}
+.lamps{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:13px;color:#33383c}
+:root[data-theme=dark] .pbl,:root[data-theme=dark] .lamps{color:#c5cacd}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pbl,:root:not([data-theme=light]) .lamps{color:#c5cacd}}
+.lamp{display:inline-flex;align-items:center;gap:6px}
+.lamp i{width:12px;height:12px;border-radius:50%;background:#555b5f;border:1px solid #222}
+.lamp i.on{background:#ffd24a;box-shadow:0 0 8px #ffd24a}
+.lamp i.on.red{background:#ff4b3e;box-shadow:0 0 8px #ff4b3e}
+.lamp i.on.grn{background:#58e07f;box-shadow:0 0 8px #58e07f}
+.rx svg{width:100%;height:auto;max-height:520px;display:block;margin:0 auto}
+.rx text{font:600 12px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.rx .m{fill:var(--mute);font-weight:500}
+.rx .f{fill:var(--warn);font-weight:700}
+.chart{display:flex;flex-direction:column;gap:8px}
+.lg{display:flex;flex-wrap:wrap;gap:6px}
+.lg button{min-height:36px;border:1px solid var(--line);background:var(--bg);border-radius:18px;padding:0 12px;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.lg button[aria-pressed=false]{opacity:.45}
+.lg i{width:18px;height:3px;border-radius:2px;display:inline-block}
+.fig{position:relative;height:380px;background:var(--bg);border:1px solid var(--line);border-radius:8px;touch-action:pan-y}
+.fig.mv{height:130px}
+.fig.feas{height:300px}
+.fig canvas,.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:13px Barlow,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.hov{font-size:14px;color:var(--mute);min-height:22px;font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.met{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.met div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.met span{display:block;font-size:13px;color:var(--mute);line-height:1.25}
+.met b{font:600 24px "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.met em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap;display:block}
+.met .bad b{color:var(--warn)}
+.ana{margin-top:20px}
+.anag{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.anag{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.verdict{font:700 22px/1.15 "Barlow Semi Condensed",sans-serif;margin:4px 0 12px}
+.verdict.err{color:var(--warn)}.verdict.warn{color:var(--amb)}.verdict.ok{color:var(--ok)}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;padding:9px 0;border-top:1px solid var(--line)}
+.chk li:first-child{border-top:0}
+.chk .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 Barlow,sans-serif;color:#fff;margin-top:1px}
+.chk .ok .ic{background:var(--ok)}.chk .warn .ic{background:var(--amb)}.chk .err .ic{background:var(--warn)}.chk .info .ic{background:var(--mute)}
+.chk b{font-weight:600}
+.chk p{margin:2px 0 0;font-size:15px;color:var(--mute);line-height:1.35}
+.chk .who{font-size:13px;color:var(--mv);font-weight:600;white-space:nowrap}
+.ftitle{font:700 20px/1.15 "Barlow Semi Condensed",sans-serif;margin-bottom:8px}
+.ctrls{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:20px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row label{font-weight:500;line-height:1.25}
+.row .reg{font-size:13px;color:var(--mute);white-space:nowrap}
+.row .h{grid-column:1/-1;font-size:13px;color:var(--mute);line-height:1.3}
+.grp{font:600 15px "Barlow Semi Condensed",sans-serif;color:var(--mute);margin:14px 0 2px;border-bottom:1px solid var(--line);padding-bottom:2px}
+.num{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.num input{width:6.2em;min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px;text-align:right;font-variant-numeric:tabular-nums}
+.num span{font-size:14px;color:var(--mute);min-width:3.6em}
+select{min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 8px;font-size:16px;max-width:100%}
+input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--mv);height:28px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--mv)}
+.eq{grid-column:1/-1;font-size:13px;color:var(--mv);font-weight:600}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.pre .b{min-height:36px;font-size:14px;padding:0 10px}
+.note{font-size:14px;color:var(--mute)}
+.sec{border-top:1px solid var(--line)}
+.cols{display:grid;gap:20px 32px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.pcard{border-top:3px solid var(--ink);padding-top:10px}
+.pcard p{font-size:16px}
+.tag{font:600 14px "Barlow Semi Condensed",sans-serif;color:var(--mv);white-space:nowrap}
+.steps{margin:0;padding-left:1.3em;max-width:80ch}
+.steps li{margin-bottom:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:var(--panel)}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;font:13.5px/1.45 ui-monospace,Consolas,monospace;max-height:620px;margin:0}
+code{overflow-wrap:anywhere}
+/* pestañas */
+.tabbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(4vw,16px)}
+.tablist{display:flex;gap:2px;max-width:1320px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.tablist::-webkit-scrollbar{display:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:50px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:none;font:600 17px "Barlow Semi Condensed",sans-serif;color:var(--mute);cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tab:focus-visible{outline:3px solid var(--mv);outline-offset:-5px;border-radius:8px}
+.tab .dot{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.tab[data-s=ok] .dot{background:var(--ok)}.tab[data-s=warn] .dot{background:var(--amb)}.tab[data-s=err] .dot{background:var(--warn)}
+[role=tabpanel][hidden]{display:none}
+.phead{margin-bottom:20px}
+.phead p{color:var(--mute);max-width:90ch}
+.split{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.split{grid-template-columns:minmax(330px,440px) minmax(0,1fr);align-items:start}.pidg .slot{position:sticky;top:62px}.pidg .fig{height:300px}.pidg .fig.mv{height:110px}}
+.stackc{display:grid;gap:20px;align-content:start}
+.guide{margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.cmsg{font-size:14px;line-height:1.35;color:var(--warn);font-weight:600}
+.cmsg:empty{display:none}
+.cmsg.w{color:var(--amb)}
+/* exportación */
+.expg{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
+.dlg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.b.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.b:disabled{opacity:.45;cursor:not-allowed}
+.sh{margin-top:30px}
+table.exp tr.g th{background:var(--bg);font:600 18px "Barlow Semi Condensed",sans-serif;padding:18px 10px 6px;border-bottom:2px solid var(--ink)}
+table.exp tr.g a{font:500 14px Barlow,sans-serif;margin-left:10px}
+table.exp tr.chg td{background:color-mix(in srgb,var(--mv) 9%,transparent)}
+table.exp tr.chg td:first-child{box-shadow:inset 3px 0 var(--mv)}
+table.exp td.k{font-weight:700}
+.badge{display:inline-block;font-size:12px;font-weight:600;line-height:1.5;color:var(--amb);border:1px solid currentColor;border-radius:10px;padding:0 7px;margin-left:6px;white-space:nowrap}
+.badge.m{color:var(--mv)}
+pre.code{counter-reset:ln;max-height:560px}
+pre.code .l{display:block;padding-left:4.2em;text-indent:-4.2em}
+pre.code .l::before{counter-increment:ln;content:counter(ln);display:inline-block;width:3.4em;margin-right:.8em;text-align:right;color:var(--mute);opacity:.7;text-indent:0}
+pre.code .l.c{color:var(--mute)}
+pre.code mark{background:color-mix(in srgb,var(--mv) 22%,transparent);color:inherit;border-radius:3px}
+.txt h3{font-size:18px}
+.txt td:first-child{width:4.5em}
+.probe{position:absolute;width:0;height:0;overflow:hidden}
+@media(max-width:979px){.chartcol{order:-1}}
+@media(max-width:600px){.fig{height:280px}.fig.mv{height:110px}.fig.feas{height:240px}.rd dd{font-size:24px}table{font-size:13px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600}}
+@media(prefers-reduced-motion:reduce){.pb{transition:none}}
+/* acceso con Firebase Authentication: el contenido queda oculto hasta iniciar sesión */
+body:not(.authed){overflow:hidden}
+body:not(.authed)>:not(#gate){visibility:hidden}
+body.authed #gate{display:none}
+#gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:var(--bg)}
+#card{width:min(400px,100%);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px 26px;display:grid;gap:12px}
+#card .fields,#card .deny{display:grid;gap:12px}
+#gate:not([data-state=checking]):not([data-state=loading]) .wait,#gate:not([data-state=ready]) .fields,#gate:not([data-state=denied]) .deny{display:none}
+#gate .deny p{color:var(--warn)}
+#gate h1{font-size:26px}
+#gate p{margin:0;color:var(--mute);font-size:15px}
+#gate .eyebrow{font:600 13px "Barlow Semi Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--t1)}
+#gate .links{display:flex;justify-content:space-between;gap:12px}
+#gate .foot{font-size:13px;border-top:1px solid var(--line);padding-top:10px}
+#helpDlg{width:min(560px,calc(100% - 32px));max-height:min(80vh,640px);border:1px solid var(--line);border-radius:10px;padding:24px 26px;background:var(--bg);color:var(--ink)}
+#helpDlg::backdrop{background:rgba(10,14,18,.55)}
+#helpDlg h2{font-size:24px}
+#helpDlg h3{font-size:17px;margin:16px 0 4px}
+#helpDlg p{color:var(--ink);max-width:none}
+#helpDlg form{margin-top:18px;display:flex;justify-content:flex-end}
+#helpDlg form button{padding:9px 22px}
+#gate label{display:grid;gap:4px;font-weight:600;font-size:14px}
+#gate input{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+#gate input:focus{outline:2px solid var(--mv);outline-offset:1px}
+#gate button{font:600 16px "Barlow Semi Condensed",Barlow,sans-serif;padding:10px;border:0;border-radius:6px;background:var(--go);color:#fff;cursor:pointer}
+#gate button:disabled{opacity:.6;cursor:progress}
+#gate .lnk{background:none;color:var(--mv);padding:0;font:500 14px Barlow,sans-serif;justify-self:start;text-decoration:underline}
+#gate .msg{min-height:1.4em;font-size:14px;color:var(--warn)}
+#gate .msg.ok{color:var(--ok)}
+#userbar{position:fixed;right:12px;bottom:12px;z-index:900;display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px 6px 12px;font-size:13px;color:var(--mute)}
+#userbar button{font:600 13px Barlow,sans-serif;padding:5px 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="gate" data-state="checking">
+ <div id="card">
+  <p class="eyebrow">Laboratorio virtual</p>
+  <h1>Control de temperatura de un reactor de lecho fijo</h1>
+  <p class="wait" id="waitMsg" role="status">Comprobando la sesión…</p>
+  <form id="loginForm" class="fields" novalidate>
+   <p>El acceso está reservado a usuarios autorizados. Ingrese con su correo institucional y su contraseña.</p>
+   <label>Correo electrónico<input type="email" id="loginEmail" autocomplete="username" placeholder="nombre@institucion.mx" required></label>
+   <label>Contraseña<input type="password" id="loginPass" autocomplete="current-password" required></label>
+   <button type="submit" id="loginBtn">Iniciar sesión</button>
+   <div class="links">
+    <button type="button" class="lnk" id="resetBtn">Restablecer contraseña</button>
+    <button type="button" class="lnk helpBtn" aria-haspopup="dialog">Ayuda</button>
+   </div>
+   <div class="msg" id="loginMsg" role="status" aria-live="polite"></div>
+  </form>
+  <div class="deny">
+   <p id="denyMsg" role="alert"></p>
+   <div class="links">
+    <button type="button" id="denyOut">Cerrar sesión</button>
+    <button type="button" class="lnk helpBtn" aria-haspopup="dialog">Ayuda</button>
+   </div>
+  </div>
+  <p class="foot">Fernando D. Hernández · <a href="https://fernandodhg.org">fernandodhg.org</a></p>
+ </div>
+ <dialog id="helpDlg" aria-labelledby="helpTitle">
+  <h2 id="helpTitle">Ayuda para el acceso</h2>
+  <h3>¿Cómo obtengo una cuenta?</h3>
+  <p>Las cuentas se otorgan de forma individual a estudiantes y colaboradores del curso. No existe registro abierto. Para solicitar acceso, escriba desde su correo institucional mediante la <a href="https://fernandodhg.org/contacto.html" target="_blank" rel="noopener">página de contacto</a> e indique su nombre, institución y el curso o proyecto en el que participa.</p>
+  <h3>Olvidé mi contraseña</h3>
+  <p>Escriba su correo en el formulario y seleccione <strong>Restablecer contraseña</strong>. Recibirá un enlace para definir una nueva. Revise también la carpeta de correo no deseado.</p>
+  <h3>No puedo iniciar sesión</h3>
+  <p>Verifique que el correo sea el mismo con el que se le otorgó la cuenta. Tras varios intentos fallidos, el acceso se bloquea temporalmente; espere unos minutos antes de intentarlo de nuevo. Se recomienda usar una versión reciente de Chrome, Edge, Firefox o Safari.</p>
+  <h3>Sesión y privacidad</h3>
+  <p>La sesión permanece abierta en este navegador hasta que seleccione <strong>Cerrar sesión</strong>. En equipos compartidos, cierre la sesión al terminar. El simulador no almacena datos personales; la autenticación se realiza mediante Firebase Authentication de Google.</p>
+  <form method="dialog"><button>Entendido</button></form>
+ </dialog>
+</div>
+<div id="app"></div>
+<script type="module">
+// Acceso con Firebase Authentication (proyecto prueba1-87d20)
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-lite.js";
+
+// La apiKey web de Firebase es pública por diseño; está restringida por dominio en Google Cloud.
+const firebaseConfig = {
+  apiKey: "AIzaSyD1Yyz-5qgSUV5r2skiqkJsKaHSic9_b40",
+  authDomain: "prueba1-87d20.firebaseapp.com",
+  projectId: "prueba1-87d20",
+  storageBucket: "prueba1-87d20.firebasestorage.app",
+  messagingSenderId: "815391823389",
+  appId: "1:815391823389:web:1c190e50a2459ee483d8f4"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+auth.languageCode = "es";
+// Documento de Firestore con el simulador (solo lo pueden leer los usuarios de la colección "autorizados")
+const SIM_DOC = ["simuladores", "reactor-lecho-fijo"];
+
+const gate = document.getElementById("gate");
+const form = document.getElementById("loginForm");
+const email = document.getElementById("loginEmail");
+const pass = document.getElementById("loginPass");
+const btn = document.getElementById("loginBtn");
+const msg = document.getElementById("loginMsg");
+
+const errores = {
+  "auth/invalid-credential": "El correo o la contraseña no son correctos.",
+  "auth/wrong-password": "El correo o la contraseña no son correctos.",
+  "auth/user-not-found": "El correo o la contraseña no son correctos.",
+  "auth/invalid-email": "El formato del correo electrónico no es válido.",
+  "auth/missing-password": "Ingrese su contraseña.",
+  "auth/user-disabled": "Esta cuenta está deshabilitada. Consulte la sección de Ayuda.",
+  "auth/too-many-requests": "El acceso se bloqueó temporalmente por varios intentos fallidos. Intente de nuevo en unos minutos.",
+  "auth/network-request-failed": "No fue posible conectar con el servidor. Verifique su conexión a internet."
+};
+const decir = (texto, ok = false) => { msg.textContent = texto; msg.classList.toggle("ok", ok); };
+const errorDe = e => errores[e.code] || "No fue posible iniciar sesión (" + (e.code || e.message) + ").";
+
+const dlg = document.getElementById("helpDlg");
+document.querySelectorAll(".helpBtn").forEach(b => b.addEventListener("click", () => dlg.showModal()));
+
+// Al cerrar sesión se recarga la página para descartar el simulador ya descargado.
+const salir = async () => { await signOut(auth); location.reload(); };
+document.getElementById("denyOut").addEventListener("click", salir);
+
+function mostrarBarra(user) {
+  const bar = document.createElement("div");
+  bar.id = "userbar";
+  bar.innerHTML = '<span></span><button type="button">Cerrar sesión</button>';
+  bar.querySelector("span").textContent = user.email;
+  bar.querySelector("button").onclick = salir;
+  document.body.append(bar);
+}
+
+function negar(texto) {
+  document.getElementById("denyMsg").textContent = texto;
+  gate.dataset.state = "denied";
+}
+
+// Inserta el simulador descargado en el lugar de #app y ejecuta sus scripts en orden.
+function montar(html) {
+  const tpl = document.createElement("template");
+  tpl.innerHTML = html;
+  const scripts = [...tpl.content.querySelectorAll("script")];
+  scripts.forEach(s => s.remove());
+  document.getElementById("app").replaceWith(tpl.content);
+  for (const s of scripts) {
+    const n = document.createElement("script");
+    for (const a of s.attributes) n.setAttribute(a.name, a.value);
+    n.textContent = s.textContent;
+    document.body.append(n);
+  }
+}
+
+const local = !!window.__sim; // en la copia local completa el simulador ya viene en la página
+let listo = local;
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    if (listo && !local) { location.reload(); return; } // sesión cerrada en otra pestaña
+    document.body.classList.remove("authed");
+    gate.dataset.state = "ready";
+    email.focus();
+    return;
+  }
+  form.reset(); decir("");
+  if (!listo) {
+    gate.dataset.state = "loading";
+    document.getElementById("waitMsg").textContent = "Cargando el simulador…";
+    try {
+      const snap = await getDoc(doc(db, ...SIM_DOC));
+      if (!snap.exists() || typeof snap.data().html !== "string") { negar("El simulador no está disponible en este momento. Intente más tarde."); return; }
+      montar(snap.data().html);
+      listo = true;
+    } catch (e) {
+      negar(e.code === "permission-denied"
+        ? "Su cuenta (" + user.email + ") no tiene autorización para usar el simulador. Si necesita acceso, consulte la sección de Ayuda."
+        : "No fue posible cargar el simulador (" + (e.code || e.message) + "). Verifique su conexión e intente de nuevo.");
+      return;
+    }
+  }
+  mostrarBarra(user);
+  document.body.classList.add("authed");
+  window.dispatchEvent(new Event("resize"));
+});
+
+form.addEventListener("submit", async ev => {
+  ev.preventDefault();
+  if (!email.value.trim() || !pass.value) { decir("Ingrese su correo electrónico y su contraseña."); return; }
+  btn.disabled = true; decir("");
+  try { await signInWithEmailAndPassword(auth, email.value.trim(), pass.value); }
+  catch (e) { decir(errorDe(e)); pass.select(); }
+  finally { btn.disabled = false; }
+});
+
+document.getElementById("resetBtn").addEventListener("click", async () => {
+  if (!email.value.trim()) { decir("Ingrese su correo electrónico y seleccione de nuevo «Restablecer contraseña»."); email.focus(); return; }
+  try { await sendPasswordResetEmail(auth, email.value.trim()); decir("Si el correo corresponde a una cuenta registrada, recibirá un enlace para definir una nueva contraseña.", true); }
+  catch (e) { decir(errorDe(e)); }
+});
+</script>
+</body>
+</html>

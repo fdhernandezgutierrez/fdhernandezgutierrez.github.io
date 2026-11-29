@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MineMath: Aventura de Bloques</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="pixel-box topbar">
+      <div class="brand">
+        <h1>MineMath: Aventura de Bloques</h1>
+        <div class="biome-subtitle" id="biomeSubtitle">Nivel 1: Bosque (Tablas 1, 2 y 5)</div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill" title="Corazones de vida">
+          <div class="hearts-row" id="heartsContainer"></div>
+        </div>
+        <div class="stat-pill" title="Esmeraldas ganadas">
+          <canvas id="hudEmeraldIcon" width="20" height="20" class="pixel-icon"></canvas>
+          <span class="emerald-val" id="emeraldCount">0</span>
+        </div>
+        <div class="stat-pill" title="Racha actual">
+          <span>RACHA</span>
+          <span class="combo-val" id="comboCount">0</span>
+        </div>
+        <div class="stat-pill" title="Pico equipado">
+          <canvas id="hudPickIcon" width="20" height="20" class="pixel-icon"></canvas>
+          <span id="hudPickName">Madera</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="mc-btn green" id="openShopBtn">Crafteo</button>
+        <button type="button" class="mc-btn blue" id="togglePadBtn">Mandos</button>
+        <button type="button" class="mc-btn" id="soundBtn">Sonido: ON</button>
+      </div>
+    </header>
+
+    <section class="pixel-box controls-bar">
+      <div class="biome-tabs" id="biomeTabs"></div>
+
+      <div class="selectors-group">
+        <div class="table-selector">
+          <label for="difficultySelect">Dificultad:</label>
+          <select id="difficultySelect" class="table-select">
+            <option value="easy">Fácil (+2 extra)</option>
+            <option value="normal">Normal (+3 extra)</option>
+            <option value="hard">Difícil (+5 extra)</option>
+          </select>
+        </div>
+
+        <div class="table-selector">
+          <label for="tableSelect">Práctica:</label>
+          <select id="tableSelect" class="table-select">
+            <option value="biome">Según Bioma</option>
+            <option value="1">Tabla del 1</option>
+            <option value="2">Tabla del 2</option>
+            <option value="3">Tabla del 3</option>
+            <option value="4">Tabla del 4</option>
+            <option value="5">Tabla del 5</option>
+            <option value="6">Tabla del 6</option>
+            <option value="7">Tabla del 7</option>
+            <option value="8">Tabla del 8</option>
+            <option value="9">Tabla del 9</option>
+            <option value="10">Tabla del 10</option>
+          </select>
+        </div>
+
+        <button type="button" class="mc-btn purple" id="newCaveBtn">Nueva Cueva</button>
+      </div>
+    </section>
+
+    <main class="pixel-box stage-wrapper">
+      <div class="world-status">
+        <div class="portal-progress">
+          <span id="portalStatusText">Portal: 0/5 bloques</span>
+          <div class="progress-bar">
+            <div class="progress-fill" id="portalFill"></div>
+          </div>
+        </div>
+        <span class="buff-badge" id="buffBadge">SUPER PICO x2 (3)</span>
+        <span id="petStatusText">Mascota: Ninguna</span>
+      </div>
+
+      <div class="canvas-container" id="canvasContainer">
+        <canvas id="worldCanvas" width="624" height="432"></canvas>
+      </div>
+
+      <div class="legend-bar">
+        <span>Toca un bloque o usa WASD/Flechas + Espacio</span>
+        <span>• Estrella = Doble premio (2 golpes)</span>
+        <span>• Pedestal = Super Pico x2</span>
+        <span>• Cofre = +1 Corazón</span>
+      </div>
+
+      <div class="touch-controls" id="touchControls">
+        <div class="dpad">
+          <div></div>
+          <button type="button" class="dpad-btn" data-dir="up">▲</button>
+          <div></div>
+          <button type="button" class="dpad-btn" data-dir="left">◄</button>
+          <div></div>
+          <button type="button" class="dpad-btn" data-dir="right">►</button>
+          <div></div>
+          <button type="button" class="dpad-btn" data-dir="down">▼</button>
+          <div></div>
+        </div>
+        <div class="action-pad">
+          <button type="button" class="mc-btn green big-action-btn" id="touchActionBtn">PICAR / USAR</button>
+          <span class="touch-hint">O toca el mapa</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="challengeModal">
+    <div class="pixel-box modal-card" id="challengeCard">
+      <div class="modal-header">
+        <h2 class="modal-title" id="challengeTitle">¡Pica el bloque!</h2>
+        <button type="button" class="mc-btn red" id="closeChallengeBtn">Salir</button>
+      </div>
+
+      <div class="challenge-stage">
+        <div class="challenge-visual">
+          <canvas id="challengeBlockCanvas" width="76" height="76" class="pixel-icon"></canvas>
+          <div class="equation-row">
+            <span class="question-text" id="questionExpr">7 × 8 =</span>
+            <div class="drop-slots" id="dropSlotsContainer"></div>
+          </div>
+        </div>
+
+        <div class="resistance-wrap">
+          <span id="resistanceLabel">Resistencia del bloque: 100%</span>
+          <div class="resistance-bar">
+            <div class="resistance-fill" id="resistanceFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drag-instruction" id="dragInstruction">
+        Arrastra los números a las casillas (o tócalos) para formar el resultado:
+      </div>
+
+      <div class="digit-bank" id="digitBank"></div>
+
+      <div class="drag-actions">
+        <button type="button" class="mc-btn" id="clearSlotsBtn">Limpiar</button>
+        <button type="button" class="mc-btn green" id="checkAnswerBtn" disabled>¡Comprobar!</button>
+      </div>
+
+      <div class="challenge-feedback" id="challengeFeedback"></div>
+
+      <div class="hint-box" id="hintBox">
+        <div class="hint-top">
+          <canvas id="creeperCanvas" width="52" height="52" class="pixel-icon"></canvas>
+          <div class="hint-message" id="hintMessage"></div>
+        </div>
+        <div class="visual-grid-scroll">
+          <div class="visual-grid-wrap" id="visualGridWrap"></div>
+        </div>
+        <button type="button" class="mc-btn green" id="hintContinueBtn">¡Entendido! Seguir</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="shopModal">
+    <div class="pixel-box modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">Mesa de Crafteo y Tienda</h2>
+        <button type="button" class="mc-btn red" id="closeShopBtn">Cerrar</button>
+      </div>
+
+      <div class="shop-topbar">
+        <span>Tus esmeraldas: <strong class="emerald-val" id="shopEmeraldCount">0</strong></span>
+        <button type="button" class="mc-btn red small-btn" id="askResetBtn">Reiniciar Progreso</button>
+      </div>
+
+      <div>
+        <h3 class="shop-section-title">Mejorar Pico (más esmeraldas por acierto)</h3>
+        <div class="shop-grid" id="pickaxeShopGrid"></div>
+      </div>
+
+      <div>
+        <h3 class="shop-section-title">Mascotas Acompañantes (+1 esmeralda extra)</h3>
+        <div class="shop-grid" id="petShopGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="restModal">
+    <div class="pixel-box modal-card modal-compact">
+      <h2 class="modal-title modal-title-emerald">¡A descansar en el campamento!</h2>
+      <p class="modal-text">
+        Te quedaste sin corazones, pero conservas todas tus esmeraldas, tu pico y tus mascotas. ¡Respira hondo y vuelve a la mina!
+      </p>
+      <button type="button" class="mc-btn green" id="reviveBtn">Recuperar 5 Corazones</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="resetModal">
+    <div class="pixel-box modal-card modal-compact">
+      <h2 class="modal-title modal-title-danger">¿Reiniciar partida?</h2>
+      <p class="modal-text">
+        Se borrarán tus esmeraldas, picos, mascotas y biomas desbloqueados.
+      </p>
+      <div class="modal-actions-row">
+        <button type="button" class="mc-btn" id="cancelResetBtn">Cancelar</button>
+        <button type="button" class="mc-btn red" id="confirmResetBtn">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-bar" id="toastBar"></div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

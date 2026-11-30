@@ -239,7 +239,21 @@
         <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="${t("abrirMenu")}"><span></span></button>
       </div>`;
     lugar.replaceWith(nav);
-    contarVisitas($(".visitas", nav));
+
+    // Si el menú no cabe junto al contador (pantallas medianas o textos más largos),
+    // se oculta el nombre junto al logo para que nada se encime.
+    const ajustarBarra = () => {
+      nav.classList.remove("apretada");
+      const menu = $(".menu", nav), visitas = $(".visitas", nav);
+      if (getComputedStyle(menu).position === "absolute") return;   // menú de hamburguesa
+      const ultimo = menu.lastElementChild;
+      const choca = menu.scrollWidth > menu.clientWidth + 1 ||
+        (visitas && !visitas.hidden && ultimo.getBoundingClientRect().right > visitas.getBoundingClientRect().left - 6);
+      if (choca) nav.classList.add("apretada");
+    };
+    window.addEventListener("resize", ajustarBarra, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarBarra);
+    contarVisitas($(".visitas", nav), ajustarBarra);
 
     // Cambiar de idioma: se recuerda y se vuelve a cargar la página en el idioma elegido
     $$(".idiomas button", nav).forEach(b => b.addEventListener("click", () => {
@@ -290,7 +304,7 @@
   /* Contador de visitas (servicio gratuito Abacus, sin cuenta). Cuenta una visita por
      sesión del navegador: las páginas siguientes de la misma visita solo leen el total.
      Si el servicio no responde, el contador no se muestra. */
-  function contarVisitas(lugar) {
+  function contarVisitas(lugar, alMostrar) {
     if (!lugar) return;
     const base = "https://abacus.jasoncameron.dev";
     const clave = "fernandodhg-org/visitas";
@@ -306,6 +320,7 @@
         lugar.title = `${t("visitas")}: ${n}`;
         lugar.setAttribute("aria-label", `${t("visitas")}: ${n}`);
         lugar.hidden = false;
+        if (alMostrar) alMostrar();
       })
       .catch(() => { /* sin contador si el servicio falla */ });
   }

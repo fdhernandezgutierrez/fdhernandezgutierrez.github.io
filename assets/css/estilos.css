@@ -367,3 +367,6 @@ nav.barra .menu{margin-left:auto}
 .visitas strong{font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
 @media (max-width:1100px){ .visitas{margin-left:auto} .visitas:not([hidden]) + .idiomas{margin-left:0} }
 @media (max-width:520px){ .visitas-texto{display:none} .visitas{padding:5px 9px} .logo-nombre{display:none} }
+/* En computadora el contador va compacto (ojo + número) para que quepa junto al menú */
+@media (min-width:1101px){ nav.barra .ancho{gap:12px} .menu a{padding:8px 9px} .visitas .visitas-texto{display:none} .visitas{padding:5px 10px} }
+nav.barra.apretada .logo-nombre{display:none}

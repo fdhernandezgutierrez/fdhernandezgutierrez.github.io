@@ -359,3 +359,11 @@ nav.barra .menu{margin-left:auto}
 @media (max-width:1100px){ .idiomas{margin-left:auto} nav.barra .ancho{gap:12px} }
 .menu a{white-space:nowrap}
 @media (min-width:1101px) and (max-width:1240px){ .menu a{padding:8px 9px} nav.barra .ancho{gap:14px} }
+/* ---------- Contador de visitas (barra superior) ---------- */
+.visitas{display:inline-flex;flex:none;align-items:center;gap:6px;padding:5px 11px;border:1px solid rgba(94,234,212,.35);border-radius:999px;
+         background:rgba(20,184,166,.14);color:#d7fbf5;font:500 13px var(--sans);white-space:nowrap}
+.visitas[hidden]{display:none}
+.visitas svg{width:16px;height:16px;fill:var(--turquesa-2)}
+.visitas strong{font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+@media (max-width:1100px){ .visitas{margin-left:auto} .visitas:not([hidden]) + .idiomas{margin-left:0} }
+@media (max-width:520px){ .visitas-texto{display:none} .visitas{padding:5px 9px} .logo-nombre{display:none} }

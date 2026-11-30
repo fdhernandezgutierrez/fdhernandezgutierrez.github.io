@@ -231,6 +231,7 @@
         <ul class="menu" id="menu-principal">
           ${MENU.map(m => `<li><a href="${raiz}${m.url}"${m.id === seccionMenu ? ' aria-current="page"' : ""}>${m.texto}</a></li>`).join("")}
         </ul>
+        <span class="visitas" hidden></span>
         <div class="idiomas" role="group" aria-label="${t("idioma")}">
           <button type="button" data-idioma="en" lang="en" aria-pressed="${idioma === "en"}" title="English">EN</button>
           <button type="button" data-idioma="es" lang="es" aria-pressed="${idioma === "es"}" title="Español">ES</button>
@@ -238,6 +239,7 @@
         <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="${t("abrirMenu")}"><span></span></button>
       </div>`;
     lugar.replaceWith(nav);
+    contarVisitas($(".visitas", nav));
 
     // Cambiar de idioma: se recuerda y se vuelve a cargar la página en el idioma elegido
     $$(".idiomas button", nav).forEach(b => b.addEventListener("click", () => {
@@ -280,10 +282,9 @@
           <div><h4>${t("secciones")}</h4><ul>${MENU.map(m => `<li><a href="${raiz}${m.url}">${m.texto}</a></li>`).join("")}</ul></div>
           <div><h4>${t("contacto")}</h4><p><a href="mailto:${P.correo}">${P.correo}</a></p><p>${P.ciudad}</p></div>
         </div>
-        <div class="pie-final"><span>© ${new Date().getFullYear()} ${P.nombre}</span><span class="visitas" hidden></span><span>${t("actualizado")} ${P.actualizado}</span></div>
+        <div class="pie-final"><span>© ${new Date().getFullYear()} ${P.nombre}</span><span>${t("actualizado")} ${P.actualizado}</span></div>
       </div>`;
     lugar.replaceWith(pie);
-    contarVisitas($(".visitas", pie));
   }
 
   /* Contador de visitas (servicio gratuito Abacus, sin cuenta). Cuenta una visita por
@@ -300,7 +301,10 @@
       .then(d => {
         if (typeof d.value !== "number") return;
         try { sessionStorage.setItem("visita-contada", "1"); } catch (e) { /* modo privado */ }
-        lugar.textContent = `${t("visitas")}: ${d.value.toLocaleString(idioma === "es" ? "es-MX" : "en-US")}`;
+        const n = d.value.toLocaleString(idioma === "es" ? "es-MX" : "en-US");
+        lugar.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.4 1.5 12c1.2 2.6 5 7 10.5 7s9.3-4.4 10.5-7C21.3 9.4 17.5 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6.2a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z"/></svg><strong>${n}</strong><span class="visitas-texto">${t("visitas").toLowerCase()}</span>`;
+        lugar.title = `${t("visitas")}: ${n}`;
+        lugar.setAttribute("aria-label", `${t("visitas")}: ${n}`);
         lugar.hidden = false;
       })
       .catch(() => { /* sin contador si el servicio falla */ });

@@ -11,7 +11,7 @@ window.PERFIL = {
   nombreCorto: "Fernando D. Hernández",
   iniciales: "FH",
   foto: "assets/img/foto.jpg",
-  cargo: "Candidato a Doctor en Ingeniería Eléctrica",
+  cargo: "Doctor en Ingeniería Eléctrica",
   institucion: "Universidad de Guanajuato",
   unidad: "División de Ingeniería, Campus Irapuato-Salamanca",
   grupo: "Grupos de Investigación en Telemática y Procesamiento Digital de Señales",
@@ -22,7 +22,7 @@ window.PERFIL = {
   lema: "Aprendizaje profundo eficiente para el análisis de imágenes médicas.",
 
   bio: [
-    "Soy candidato a Doctor en Ingeniería Eléctrica por la Universidad de Guanajuato e investigo aprendizaje profundo para el análisis de imágenes médicas. Diseño modelos ligeros y precisos, capaces de funcionar en tiempo real y en equipos con recursos limitados: segmentación de vasos retinales, clasificación de la retinopatía diabética y segmentación de tumores cerebrales en resonancia magnética.",
+    "Soy Doctor en Ingeniería Eléctrica por la Universidad de Guanajuato e investigo aprendizaje profundo para el análisis de imágenes médicas. Diseño modelos ligeros y precisos, capaces de funcionar en tiempo real y en equipos con recursos limitados: segmentación de vasos retinales, clasificación de la retinopatía diabética y segmentación de tumores cerebrales en resonancia magnética.",
     "En mi tesis doctoral desarrollé RA-UNet, una U-Net ligera con atención inversa (1.94 millones de parámetros y 208 imágenes por segundo), y SABER-DR, un marco ordinal con expertos en las fronteras entre grados de severidad de la retinopatía diabética. En la Maestría en Ingeniería Eléctrica (Instrumentación y Sistemas Digitales) trabajé en la identificación y clasificación de tumores cerebrales, y egresé con el mejor promedio del programa.",
     "Me interesa que los resultados sean reproducibles: validación cruzada, comparaciones en igualdad de condiciones y pruebas estadísticas (Friedman, Nemenyi y Wilcoxon). Además, codirijo estudiantes de licenciatura y maestría, imparto cursos propedéuticos en la Universidad de Guanajuato y soy revisor de <em>Expert Systems with Applications</em> y <em>Frontiers in Artificial Intelligence</em>."
   ],

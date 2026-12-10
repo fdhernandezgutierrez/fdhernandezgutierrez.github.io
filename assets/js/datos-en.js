@@ -76,7 +76,7 @@
   };
 
   window.PERFIL_EN = Object.assign({}, ES, {
-    cargo: "PhD Candidate in Electrical Engineering",
+    cargo: "PhD in Electrical Engineering",
     unidad: "Division of Engineering, Campus Irapuato-Salamanca",
     grupo: "Telematics and Digital Signal Processing Research Groups",
     ciudad: "Salamanca, Guanajuato, Mexico",
@@ -85,7 +85,7 @@
     lema: "Efficient deep learning for medical image analysis.",
 
     bio: [
-      "I am a PhD candidate in Electrical Engineering at the Universidad de Guanajuato, where I research deep learning for medical image analysis. I design lightweight, accurate models that can run in real time and on resource-constrained devices: retinal vessel segmentation, diabetic retinopathy grading, and brain tumor segmentation in magnetic resonance imaging.",
+      "I hold a PhD in Electrical Engineering from the Universidad de Guanajuato, where I research deep learning for medical image analysis. I design lightweight, accurate models that can run in real time and on resource-constrained devices: retinal vessel segmentation, diabetic retinopathy grading, and brain tumor segmentation in magnetic resonance imaging.",
       "In my doctoral thesis I developed RA-UNet, a lightweight U-Net with reverse attention (1.94 million parameters and 208 images per second), and SABER-DR, an ordinal framework with experts at the boundaries between diabetic retinopathy severity grades. During my Master's in Electrical Engineering (Instrumentation and Digital Systems) I worked on the identification and classification of brain tumors, and I graduated with the highest grade point average in the program.",
       "I care about reproducible results: cross-validation, comparisons under equal conditions, and statistical tests (Friedman, Nemenyi, and Wilcoxon). I also co-supervise undergraduate and master's students, teach preparatory courses at the Universidad de Guanajuato, and review for <em>Expert Systems with Applications</em> and <em>Frontiers in Artificial Intelligence</em>."
     ],

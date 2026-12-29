@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOMA · Regularización con universitarios</title>
+<meta name="claude:search" content="Sitio de una página para NOMA, un servicio de regularización escolar con tutores universitarios. Tiene portada con mascota, misión y visión, datos de deserción escolar, formulario para agendar un examen diagnóstico por WhatsApp, perfiles de tutores y una sección para unirse al equipo. Colores morado y amarillo.">
+<meta name="description" content="NOMA ofrece clases de regularización para niñas, niños y adolescentes impartidas por estudiantes universitarios, y da trabajo de medio tiempo a universitarios para combatir la deserción escolar.">
+<meta name="theme-color" content="#fdad0c">
+<meta property="og:title" content="NOMA · El conocimiento conecta generaciones">
+<meta property="og:description" content="Clases de regularización impartidas por universitarios para reducir la deserción escolar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://fernandodhg.org/noma/img/og-noma.jpg">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/noma.css?v=1">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="banda-revisar">Modo revisión: lo marcado en naranja falta confirmar o completar antes de publicar.</div>
+
+<header class="cabecera">
+  <div class="ancho">
+    <a class="marca" href="#inicio" aria-label="NOMA, ir al inicio">
+      <img src="img/mascota.webp" alt="" width="46" height="41">
+      <span>NOMA</span>
+    </a>
+    <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="menu" id="menu" aria-label="Secciones">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#mision">Misión y visión</a></li>
+        <li><a href="#desercion">La deserción</a></li>
+        <li><a href="#diagnostico">Diagnóstico</a></li>
+        <li><a href="#tutores">Tutores</a></li>
+        <li><a href="#unete">Únete al equipo</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- ================= INICIO ================= -->
+<section class="portada" id="inicio">
+  <div class="puntos" aria-hidden="true"></div>
+  <div class="puntos dos" aria-hidden="true"></div>
+  <div class="ancho">
+    <img class="mascota" src="img/mascota.webp" alt="Mascota de NOMA: un gato blanco con manchas moradas y amarillas que usa una gorra con la calificación A+" width="640" height="572">
+    <div>
+      <h1 class="palabra">NOMA</h1>
+      <p class="lema">El conocimiento conecta generaciones</p>
+      <p class="bajada">Clases de regularización para niñas, niños y adolescentes, impartidas por estudiantes universitarios.</p>
+      <div class="botones">
+        <a class="boton amarillo" href="#diagnostico">Agenda el diagnóstico</a>
+        <a class="boton borde" href="#unete">Quiero ser tutor</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="que-es">
+  <div class="puntos" aria-hidden="true" style="color:var(--amarillo);right:-60px;top:-50px;--mx:100%;--my:0%"></div>
+  <div class="ancho">
+    <div class="rejilla dos-col">
+      <article class="tarjeta">
+        <div class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/></svg></div>
+        <h2 style="font-size:clamp(26px,3.4vw,36px)">¿Qué es NOMA?</h2>
+        <p>NOMA es un emprendimiento fundado por <b>Noé López Pulido</b> y <b>María José Nava Hernández</b>. Por medio de una serie de pruebas, contratamos a estudiantes universitarios para dar <span class="resalta">clases de regularización</span> a niñas, niños y adolescentes, además de talleres y clases extracurriculares.</p>
+      </article>
+      <article class="tarjeta amarilla">
+        <div class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></div>
+        <h2 style="font-size:clamp(26px,3.4vw,36px)">La problemática que buscamos resolver</h2>
+        <p>NOMA busca disminuir la <span class="resalta">deserción escolar</span> en México de dos maneras: da trabajo a estudiantes universitarios que no cuentan con apoyo económico y ofrece regularización a niñas, niños y adolescentes que quieren mejorar su promedio o sus habilidades.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion tinte" id="como-funciona">
+  <div class="ancho">
+    <p class="sobretitulo osc">Paso a paso</p>
+    <h2>¿Cómo funciona NOMA?</h2>
+    <div class="rejilla dos-col">
+      <article class="tarjeta">
+        <h3>Para las familias</h3>
+        <ol class="pasos">
+          <li><strong>Agenda el examen diagnóstico</strong>Dura 30 minutos y nos dice en qué necesita apoyo tu hija o hijo.</li>
+          <li><strong>Recibe un calendario flexible</strong>Programamos las clases en un horario que se acomode al estudiante y a su tutor.</li>
+          <li><strong>Conoce a su tutor</strong>Puedes revisar el perfil del universitario que acompaña a tu hija o hijo.</li>
+        </ol>
+      </article>
+      <article class="tarjeta amarilla">
+        <h3>Para los universitarios</h3>
+        <ol class="pasos">
+          <li><strong>Cumple los requisitos</strong>Presentas un examen diagnóstico, tomas cursos en línea y demuestras las habilidades prácticas mínimas para enseñar.</li>
+          <li><strong>Recibe tu materia</strong>Según los resultados del examen, te autorizamos una materia tronco.</li>
+          <li><strong>Obtén tu perfil de tutor</strong>Creamos tu perfil para que las familias te conozcan.</li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MISIÓN Y VISIÓN ================= -->
+<section class="seccion" id="mision">
+  <div class="puntos" aria-hidden="true" style="color:var(--morado);left:-70px;top:-40px;--mx:0%;--my:0%"></div>
+  <div class="ancho">
+    <div class="rejilla dos-col" style="margin-bottom:40px">
+      <article class="tarjeta">
+        <p class="sobretitulo osc">Misión</p>
+        <p class="cita"><b>Transformar</b> el futuro educativo de la niñez mediante tutorías personalizadas que integran la tecnología como herramienta de aprendizaje, y generar al mismo tiempo oportunidades laborales de medio tiempo para jóvenes universitarios.</p>
+      </article>
+      <article class="tarjeta amarilla">
+        <p class="sobretitulo osc">Visión</p>
+        <p class="cita"><b>Ser</b> el servicio líder de acompañamiento educativo en México, reconocido por erradicar el rezago escolar y la brecha digital en la infancia, mientras impulsamos el desarrollo profesional de miles de universitarios.</p>
+      </article>
+    </div>
+    <h2>Objetivos</h2>
+    <ol class="objetivos rejilla dos-col">
+      <li data-confirmar="meta del 100%: es muy difícil de cumplir y de medir sin una calificación inicial; ¿la mantienen así?"><b>Lograr</b> que el 100% de los niños inscritos mejoren sus calificaciones en al menos 2 puntos (en escala de 10) y adquieran un dominio básico de herramientas digitales tras completar un ciclo de 3 meses de regularización.</li>
+      <li><b>Reclutar</b>, capacitar y mantener activa una red de 10 tutores universitarios en los primeros 2 años, con un ingreso estable de medio tiempo que no interfiera con sus horarios de clase.</li>
+      <li><b>Alcanzar</b> 100 alumnos activos al terminar el primer año de operaciones, con tarifas accesibles o esquemas de becas que atiendan directamente el problema económico de las familias.</li>
+      <li><b>Mantener</b> una tasa de retención mensual superior al 90% tanto en alumnos como en tutores, y evaluar la satisfacción mediante encuestas.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= LA DESERCIÓN ================= -->
+<section class="seccion crema" id="desercion">
+  <div class="ancho">
+    <p class="sobretitulo">Hablemos de este problema</p>
+    <h2>La deserción escolar en México</h2>
+    <p class="intro">En México la deserción escolar es un tema preocupante: muchos jóvenes han tenido que abandonar sus estudios por motivos económicos, sociales o culturales.</p>
+
+    <div class="rejilla dos-col" style="margin-top:28px;align-items:start">
+      <figure class="grafica" style="margin:0">
+        <h3>Abandono escolar por nivel</h3>
+        <div class="barra"><span class="nivel">Media superior</span><span class="pista"><span class="lleno" style="width:94%"></span></span><span class="valor">11.3%</span></div>
+        <div class="barra"><span class="nivel">Secundaria</span><span class="pista"><span class="lleno" style="width:31%"></span></span><span class="valor">3.7%</span></div>
+        <div class="barra"><span class="nivel">Primaria</span><span class="pista"><span class="lleno" style="width:5%"></span></span><span class="valor">0.6%</span></div>
+        <figcaption class="nota" data-confirmar="fuente y ciclo escolar de estas tres cifras (el sitio original solo dice 'organizaciones de derechos de la infancia basadas en datos oficiales')">De cada 100 alumnos de media superior, alrededor de 11 dejan la escuela en un ciclo escolar. Fuente: reportes de organizaciones de derechos de la infancia basados en datos oficiales.</figcaption>
+      </figure>
+      <ul class="indicadores">
+        <li><b>El nivel con más abandono.</b> La educación media superior (bachillerato) registra las tasas más altas del país, seguida por la secundaria y la primaria.</li>
+        <li data-confirmar="fuente y ciclos escolares"><b>Pérdida de matrícula.</b> Informes recientes del sistema educativo nacional señalan que el país ha dejado de inscribir a cientos de miles de estudiantes en ciclos recientes, sobre todo en preescolar y primaria en algunos estados.</li>
+        <li data-confirmar="fuente y año; el sitio original decía 'más de 24 millones de personas', pero 24.2% de unos 130 millones son unos 31 millones"><b>Rezago educativo.</b> Cerca del 24.2% de la población en México presenta algún grado de rezago educativo.</li>
+        <li data-confirmar="fuente del estudio que lo señala"><b>Una causa importante.</b> Los estudios señalan el bajo desempeño académico: muchos alumnos que no logran entender sus clases terminan por dejar la escuela.</li>
+      </ul>
+    </div>
+
+    <div class="franja">
+      <p class="pregunta">¿Esto queremos para nuestras hijas e hijos?</p>
+      <p class="respuesta">En NOMA decimos no a la deserción escolar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DIAGNÓSTICO ================= -->
+<section class="seccion" id="diagnostico">
+  <div class="puntos" aria-hidden="true" style="color:var(--amarillo);right:-60px;bottom:-60px;--mx:100%;--my:100%"></div>
+  <div class="ancho">
+    <p class="sobretitulo osc">Inscripción</p>
+    <h2>Agenda tu examen diagnóstico</h2>
+    <div class="rejilla dos-col" style="align-items:start">
+      <div>
+        <ul class="datos">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>El diagnóstico dura <b>30 minutos</b>.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>De <b>lunes a sábado</b>, de <b>4:00 a 8:00 p. m.</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 2.8-5.5 5.5-5.5s4.9 2.1 5.5 5.5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.5 14.8c2.4-.3 4.4 1.4 5 4.2"/></svg><span>El estudiante se presenta acompañado de su <b>madre, padre o tutor</b>.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Tu cita queda confirmada entre <b>24 y 48 horas</b> después de enviar la solicitud.</span></li>
+          <li class="pendiente" data-confirmar="dirección donde se presenta el diagnóstico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Dirección: [por completar]</span></li>
+        </ul>
+        <p class="ayuda">Al enviar el formulario se abre WhatsApp con tu solicitud ya escrita; solo tienes que mandarla. Esta página no guarda tus datos.</p>
+      </div>
+
+      <form class="formulario" id="form-diagnostico" novalidate>
+        <div class="fila">
+          <div class="grupo"><label class="campo" for="f-tutor">Nombre completo de la madre, padre o tutor *</label><input type="text" id="f-tutor" name="tutor" autocomplete="name" required></div>
+          <div class="grupo"><label class="campo" for="f-tel">Teléfono de contacto *</label><input type="tel" id="f-tel" name="telefono" autocomplete="tel" inputmode="tel" required></div>
+        </div>
+        <div class="fila">
+          <div class="grupo"><label class="campo" for="f-correo">Correo electrónico *</label><input type="email" id="f-correo" name="correo" autocomplete="email" required></div>
+          <div class="grupo"><label class="campo" for="f-tel-est">Teléfono del estudiante (si tiene)</label><input type="tel" id="f-tel-est" name="telefono_estudiante" inputmode="tel"></div>
+        </div>
+        <div class="grupo"><label class="campo" for="f-est">Nombre completo del estudiante *</label><input type="text" id="f-est" name="estudiante" required></div>
+        <fieldset>
+          <legend>Actualmente cursa *</legend>
+          <div class="opciones">
+            <label><input type="radio" name="nivel" value="Primaria" required> Primaria</label>
+            <label><input type="radio" name="nivel" value="Secundaria"> Secundaria</label>
+            <label><input type="radio" name="nivel" value="Preparatoria"> Preparatoria</label>
+          </div>
+        </fieldset>
+        <div class="fila">
+          <div class="grupo"><label class="campo" for="f-grado">Grado o semestre *</label><select id="f-grado" name="grado" required disabled><option value="">Primero elige el nivel</option></select></div>
+          <div class="grupo"><label class="campo" for="f-fecha">Fecha (lunes a sábado) *</label><input type="date" id="f-fecha" name="fecha" required></div>
+        </div>
+        <div class="grupo"><label class="campo" for="f-hora">Hora de inicio *</label>
+          <select id="f-hora" name="hora" required>
+            <option value="">Elige una hora</option>
+            <option>4:00 p. m.</option><option>4:30 p. m.</option><option>5:00 p. m.</option><option>5:30 p. m.</option>
+            <option>6:00 p. m.</option><option>6:30 p. m.</option><option>7:00 p. m.</option><option>7:30 p. m.</option>
+          </select>
+          <p class="ayuda">El último horario es a las 7:30 p. m., porque el diagnóstico dura 30 minutos.</p>
+        </div>
+        <label class="casilla"><input type="checkbox" id="f-aviso" required> <span>Leí el <a href="aviso-de-privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a> y acepto que NOMA use estos datos para agendar el diagnóstico. *</span></label>
+        <p class="error" id="f-error" role="alert"></p>
+        <button class="boton morado" type="submit">Enviar solicitud por WhatsApp</button>
+        <p class="aviso-envio" id="f-alterno"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TUTORES ================= -->
+<section class="seccion tinte" id="tutores">
+  <div class="ancho">
+    <p class="sobretitulo osc">Nuestro equipo</p>
+    <h2>Tutores</h2>
+    <p class="intro">Universitarios que pasaron nuestras pruebas y acompañan a cada estudiante.</p>
+    <div class="rejilla tres-col" style="margin-top:24px;align-items:start">
+
+      <article class="tutor">
+        <div class="cabeza">
+          <div class="avatar" aria-hidden="true">AP</div>
+          <div><h3 data-confirmar="apellido: la lista decía Hernández y la dirección y el título del perfil decían Nuño">Antonio Hernández Pulido</h3><span class="rol">Tutor universitario</span></div>
+        </div>
+        <div class="cuerpo">
+          <dl>
+            <dt>Estudia</dt><dd>Licenciatura en Turismo, quinto semestre. Centro Universitario de Ciencias Económico Administrativas (CUCEA), Universidad de Guadalajara, Zapopan, Jalisco.</dd>
+            <dt>Idiomas</dt><dd>Inglés B2 (intermedio alto), United Languages, 2022–2025. Italiano básico, en curso.</dd>
+            <dt class="pendiente" data-confirmar="materias que imparte">Materias</dt><dd class="pendiente">[por completar]</dd>
+          </dl>
+          <details>
+            <summary>Ver más</summary>
+            <dl>
+              <dt>Formación técnica</dt><dd>Técnico en Informática, CETIS No. 162, Zapotlanejo, Jalisco (2016–2019).</dd>
+              <dt>Habilidades</dt>
+              <dd><ul>
+                <li>Atención y servicio al cliente</li>
+                <li>Comunicación interpersonal e intercultural</li>
+                <li>Adaptación a entornos multiculturales</li>
+                <li>Organización y trabajo en equipo</li>
+                <li>Microsoft Office y Microsoft 365</li>
+                <li>Creación de contenido digital</li>
+                <li>Resolución de problemas, iniciativa y emprendimiento</li>
+              </ul></dd>
+            </dl>
+          </details>
+        </div>
+      </article>
+
+      <article class="tutor">
+        <div class="cabeza">
+          <div class="avatar" aria-hidden="true">PL</div>
+          <div><h3 data-confirmar="apellidos: la lista decía Orozco López y el perfil decía Pérez Orozco">Perla Lizeth Orozco López</h3><span class="rol">Tutora universitaria</span></div>
+        </div>
+        <div class="cuerpo">
+          <dl>
+            <dt>Estudia</dt><dd>Licenciatura en Enfermería, desde 2023, con promedio de 96.6. Centro Universitario de los Altos, Universidad de Guadalajara.</dd>
+            <dt>Habilidades</dt><dd>Trabajo bajo presión, pensamiento crítico, comunicación asertiva, empatía y habilidad para la enseñanza y la evaluación educativa.</dd>
+            <dt class="pendiente" data-confirmar="materias que imparte">Materias</dt><dd class="pendiente">[por completar]</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="tutor">
+        <div class="cabeza">
+          <div class="avatar" aria-hidden="true">AH</div>
+          <div><h3 data-confirmar="acento: el sitio original escribía Hernandez, sin acento">Alfredo Israel Hernández Castañeda</h3><span class="rol">Tutor universitario</span></div>
+        </div>
+        <div class="cuerpo">
+          <dl>
+            <dt>Estudia</dt><dd>Licenciatura en Contabilidad Pública, desde agosto de 2025. Instituto Tecnológico José Mario Molina Pasquel y Henríquez, Unidad Académica Zapotlanejo.</dd>
+            <dt>Idiomas</dt><dd>Español (lengua materna). Inglés B2, United Languages, Zapotlanejo (2023–2024).</dd>
+            <dt class="pendiente" data-confirmar="materias que imparte">Materias</dt><dd class="pendiente">[por completar]</dd>
+          </dl>
+          <details>
+            <summary>Ver más</summary>
+            <dl>
+              <dt>Formación técnica</dt><dd>Técnico en Administración de Recursos Humanos, CETIS No. 162 (agosto de 2022 a junio de 2025).</dd>
+              <dt>Habilidades</dt>
+              <dd><ul>
+                <li>Microsoft Office y Microsoft 365, nivel intermedio</li>
+                <li>Comunicación asertiva y persuasiva, en la atención al cliente y en la enseñanza</li>
+                <li>Creación de materiales educativos con apoyo de inteligencia artificial</li>
+                <li>Manejo de grupo y oratoria frente a audiencias numerosas</li>
+              </ul></dd>
+            </dl>
+          </details>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÚNETE ================= -->
+<section class="seccion" id="unete">
+  <div class="puntos" aria-hidden="true" style="color:var(--morado);left:-70px;bottom:-60px;--mx:0%;--my:100%"></div>
+  <div class="ancho">
+    <p class="sobretitulo osc">Trabaja con nosotros</p>
+    <h2>Universitario: forma parte de nuestro equipo de tutores</h2>
+    <p class="intro">Trabajar en NOMA es mucho más que dar clases de regularización: es formar parte de un espacio donde el aprendizaje se vuelve una experiencia cercana, empática y transformadora.</p>
+
+    <div class="rejilla tres-col" style="margin:28px 0 36px">
+      <article class="tarjeta"><h3>Empatía ante todo</h3><p>Cada estudiante tiene su propio ritmo y sus propios retos. En NOMA no solo explicamos conceptos: escuchamos y acompañamos a los alumnos para que recuperen la confianza en sí mismos.</p></article>
+      <article class="tarjeta amarilla"><h3>Innovación en la enseñanza</h3><p>Las clases de regularización tradicionales pueden ser aburridas. Por eso usamos métodos dinámicos, visuales y prácticos que hacen que aprender sea algo que los estudiantes disfruten.</p></article>
+      <article class="tarjeta"><h3>Crecimiento mutuo</h3><p>Trabajar aquí significa aprender todos los días. El equipo comparte ideas, se retroalimenta y crece de la mano.</p></article>
+    </div>
+
+    <div class="unete">
+      <article class="tarjeta" data-confirmar="la portada y esta sección pedían requisitos distintos; aquí están juntos. ¿Qué promedio mínimo es 'destacable'?">
+        <h3>Requisitos</h3>
+        <ul class="lista-check">
+          <li>Ser alumno activo de cualquier universidad</li>
+          <li>Tener un promedio destacable</li>
+          <li>Tener experiencia laboral (de cualquier tipo)</li>
+          <li>Aprobar el examen diagnóstico</li>
+          <li>Completar los cursos en línea</li>
+          <li>Demostrar las habilidades prácticas mínimas para enseñar</li>
+        </ul>
+      </article>
+      <article class="tarjeta amarilla" data-confirmar="prestaciones: aguinaldo, primas y vacaciones implican contrato y obligaciones de ley; confirmen que las ofrecen">
+        <h3>Prestaciones</h3>
+        <ul class="lista-check">
+          <li>Aguinaldo</li>
+          <li>Vacaciones y prima vacacional</li>
+          <li>Día de descanso</li>
+          <li>Prima dominical</li>
+          <li>Permisos</li>
+        </ul>
+        <p style="margin-top:18px">Para más información, escríbenos o llámanos.</p>
+        <div class="botones">
+          <a class="boton morado" data-whatsapp="Hola, soy universitario y quiero información para ser tutor de NOMA." href="tel:+523317514354">Escríbenos por WhatsApp</a>
+          <a class="boton amarillo" href="tel:+523317514354">Llamar: 33 1751 4354</a>
+        </div>
+        <p class="pendiente" data-confirmar="dirección de las instalaciones">También puedes visitarnos en [dirección por completar].</p>
+      </article>
+    </div>
+    <p class="lema-final">Porque en NOMA, <span>el conocimiento conecta generaciones.</span></p>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= CONTACTO ================= -->
+<footer class="pie" id="contacto">
+  <div class="ancho">
+    <div>
+      <h2>¿Tienes dudas?</h2>
+      <p>Escríbenos por nuestras redes o llámanos. Con gusto te damos más información.</p>
+      <div class="botones">
+        <a class="boton amarillo" data-whatsapp="Hola, quiero información sobre las clases de regularización de NOMA." href="tel:+523317514354" data-confirmar="¿el 33 1751 4354 tiene WhatsApp?">WhatsApp</a>
+        <a class="boton borde" href="tel:+523317514354">33 1751 4354</a>
+      </div>
+    </div>
+    <div>
+      <h3 style="color:#fff">Síguenos</h3>
+      <ul class="redes">
+        <li><a href="https://www.facebook.com/share/1EP6z5B7US/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.3V2.2L14.2 2C11 2 10.3 4.4 10.3 6v2.5H8v3.7h2.3V22H14v-9.8h2.8l.4-3.7H14z"/></svg>NOMA Regularización</a></li>
+        <li><a href="https://www.instagram.com/noma_regularizacion/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>@noma_regularizacion</a></li>
+        <li><a href="https://www.tiktok.com/@noma.regularizacion" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3c.4 2.3 1.9 3.8 4.2 4v3.1c-1.5 0-2.9-.4-4.1-1.2v6.3c0 3.4-2.7 5.8-5.9 5.8-3.3 0-5.7-2.6-5.7-5.7 0-3.4 2.9-6 6.4-5.6v3.2c-1.6-.4-3.2.7-3.2 2.4 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.6-1.1 2.6-2.8V3h3.2z"/></svg>@noma.regularizacion</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color:#fff">NOMA</h3>
+      <p>Regularización para niñas, niños y adolescentes con tutores universitarios.</p>
+      <p><a href="aviso-de-privacidad.html">Aviso de privacidad</a></p>
+    </div>
+    <div class="legal">
+      <span>© <span id="anio">2026</span> NOMA. Fundado por Noé López Pulido y María José Nava Hernández.</span>
+      <span><a href="#inicio">Volver arriba</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/noma.js?v=1"></script>
+</body>
+</html>
